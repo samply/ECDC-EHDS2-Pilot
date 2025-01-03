@@ -3,12 +3,9 @@
 import type { MeasureGroup, MeasureItem } from '@samply/lens'
 
 import {
-	dktkDiagnosisMeasure,
-	dktkMedicationStatementsMeasure,
-	dktkPatientsMeasure,
-	dktkProceduresMeasure,
-	dktkSpecimenMeasure,
-	dktkHistologyMeasure
+	ehds2PatientMeasure,
+	ehds2ObservationMeasure,
+	ehds2SpecimenMeasure
 } from '../measures';
 
 
@@ -28,12 +25,9 @@ export const measures: MeasureGroup[] = [
 	{
 		name: "DKTK",
 		measures: [
-			dktkPatientsMeasure as MeasureItem,
-			dktkDiagnosisMeasure as MeasureItem,
-			dktkSpecimenMeasure as MeasureItem,
-			dktkProceduresMeasure as MeasureItem,
-			dktkMedicationStatementsMeasure as MeasureItem,
-			dktkHistologyMeasure as MeasureItem,
+			ehds2PatientMeasure as MeasureItem,
+			ehds2ObservationMeasure as MeasureItem,
+			ehds2SpecimenMeasure as MeasureItem
 		],
 	},
 ];

@@ -1,22 +1,24 @@
 /*comment in for npm package usage*/
-@import "../node_modules/@samply/lens/dist/style.css";
+@import '../node_modules/@samply/lens/dist/style.css';
 
+/*
 @font-face {
   font-family: 'Open Sans';
   font-style: normal;
   src: url('../fonts/Open_Sans/OpenSans-VariableFont_wdth\,wght.ttf') format('truetype');
 }
+*/
 
 :root {
   --white: #ffffff;
-  --ghost-white: #f8f8ff;
+  --ghost-white: #ffffff; /* Taken from ECDC CSS */
   --black: #000000;
-  --gray: #a7a7a7;
+  --gray: #7cbdc1; /* Taken from ECDC CSS */
   --light-gray: #dee2e6;
-  --lightest-gray: #efefef;
+  --lightest-gray: #ffffff; /* Taken from ECDC CSS */
   --dark-gray: #323232;
-  --blue: #007bff;
-  --light-blue: #007bff;
+  --blue: #333333; /* Taken from ECDC CSS */
+  --light-blue: #4f841a; /* Taken from ECDC CSS */
   --lightest-blue: #adc7f3;
   --dark-blue: #002d80;
   --green: #00882d;
@@ -46,11 +48,12 @@
   --font-size-xl: 24px;
   --font-size-xxl: 32px;
 
-  --font-family: 'Open Sans', sans-serif;
+  --font-family: "Roboto", sans-serif; /* Taken from ECDC CSS */
 }
 
+
 /**
-* Demo
+* ECDC
 */
 
 * {
@@ -68,7 +71,8 @@ button {
 }
 
 header {
-  background-color: var(--ghost-white);
+  font-weight: bold; /* Taken from ECDC CSS */
+  background-color: var(--white);
   position: sticky;
   top: 0px;
   z-index: 1;
@@ -83,7 +87,7 @@ header {
   grid-template-columns: 1fr 1fr 1fr;
   border-radius: var(--border-radius-small);
   border: solid 1px var(--lightest-gray);
-  
+
 }
 
 .logo img {
@@ -116,7 +120,7 @@ footer {
   background-color: var(--ghost-white);
   position: sticky;
   position: -webkit-sticky;
-  top: 63px;
+  top: 86px;
   z-index: 1;
 }
 
@@ -141,7 +145,7 @@ footer {
   border: solid 1px var(--lightest-gray);
   border-radius: var(--border-radius-small);
   }
-  
+
   .catalogue {
   border-radius: var(--border-radius-small);
   padding: var(--gap-s);
@@ -150,8 +154,8 @@ footer {
   overflow-y: scroll;
   height: calc(100vh - 226px);
   position: sticky;
-  top: 131px;
-  
+  top: 153px;
+
 }
 
 .catalogue h2 {
@@ -167,7 +171,6 @@ footer {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   grid-gap: var(--gap-xs);
-  grid-column: 2/3;
 }
 
 
@@ -179,84 +182,20 @@ footer {
   display: grid;
 }
 
-.result-summary {
-  grid-column: 1/-1;
-}
-
 .result-table {
+  grid-column: span 4;
+}
+
+.chart-double-width{
   grid-column: span 2;
 }
 
-.chart-diagnosis {
-  grid-row: span 2;
-  grid-column: 1/2;
-
-}
-
-.chart-age-distribution {
-  grid-column: span 2;
+.chart-quadruple-width{
+  grid-column: span 4;
 }
 
 .sample-information-text {
   font-size: var(--font-size-xxs);
-
-}
-
-
-@media screen and (max-width: 1200px) {
-  .charts {
-    grid-template-columns: repeat(3, 1fr);
-  }
-
-  .chart-age-distribution {
-    grid-row: 3/4;
-    grid-column: 2/4;
-  }
-}
-
-
-
-
-@media screen and (max-width: 1023px) {
-
-  .grid {
-    display: grid;
-    grid-gap: var(--gap-m);
-  }
-
-  .catalogue {
-    position: static;
-    max-width: 100% !important;
-    width: 100%;
-    flex-direction: column;
-    height: auto;
-  }
-
-  .catalogue button {
-    display: none;
-  }
-
-  .charts {
-    margin-left: 0px;
-  }
-
-}
-
-
-
-footer {
-  display: flex;
-  justify-content: space-around;
-  align-items: center;
-  padding: var(--gap-s);
-  background-color: var(--white);
-  border-radius: var(--border-radius-small);
-  border: solid 1px var(--lightest-gray);
-}
-
-footer a {
-  color: var(--blue);
-  padding: 0 var(--gap-xs);
 
 }
 
@@ -277,6 +216,7 @@ footer a {
 /**
   Searchbars
 */
+
 
 lens-search-bar-multiple::part(lens-searchbar-chip) {
   background-color: var(--light-blue);
@@ -323,18 +263,18 @@ lens-search-bar-multiple::part(info-button-dialogue) {
   border-radius: var(--border-radius-small);
   text-align: left;
 }
-lens-search-bar::part(delete-button-icon-item), 
+
+lens-search-bar::part(delete-button-icon-item),
 lens-search-bar-multiple::part(delete-button-icon-item) {
   filter: invert(41%) sepia(43%) saturate(4610%) hue-rotate(357deg) brightness(96%) contrast(90%);
   transform: translate(-1px, -1px);
   width: 20px;
 }
 
-lens-search-bar::part(delete-button-icon-group), 
-lens-search-bar-multiple::part(delete-button-icon-group) {
+lens-search-bar::part(delete-button-icon-group),
+lens-search-bar-multiple::part(delete-button-icon) {
   filter: invert(41%) sepia(43%) saturate(4610%) hue-rotate(357deg) brightness(96%) contrast(90%);
   transform: translate(0px, 2px);
-  width: 20px;
 }
 
 lens-search-bar::part(delete-button-icon),
@@ -359,6 +299,7 @@ lens-search-button::part(lens-search-button):hover {
 
 lens-search-button::part(lens-search-button):active {
   background-color: #003d7e;
+  transform: translateX(1px);
 }
 
 /**
